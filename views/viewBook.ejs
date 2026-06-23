@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= book.title %> | BookVault</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-book"></i>
+        <p>BookVault</p>
+    </div>
+
+    <div class="links">
+        <a href="/">Home</a>
+        <a href="/books/new">Add Book</a>
+    </div>
+</header>
+
+<section class="book-details">
+    <div class="book-image">
+        <img src="<%= book.imageUrl %>" alt="<%= book.title %>">
+    </div>
+    <div class="book-info">
+        <h1><%= book.title %></h1>
+        <h3><%= book.author %></h3>
+        <span class="book-category">
+            <%= book.category %>
+        </span>
+        <div class="description">
+            <h2>Description</h2>
+            <p><%= book.description %></p>
+        </div>
+        <div class="buttons">
+            <a href="/books/<%= book.id %>/edit" class="edit-btn">
+                Edit Book
+            </a>
+            <form action="/books/<%= book.id %>/delete" method="POST">
+                <button class="delete-btn">
+                    Delete Book
+                </button>
+            </form>
+        </div>
+        <a href="/" class="back-btn">
+            ← Back to Library
+        </a>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookVault</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-book"></i>
+            <p>BookVault</p>
+        </div>
+        <div class="links">
+            <a href="/">Home</a>
+            <a href="/books/new">Add Book</a>
+        </div>
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search books...">
+        </div>
+    </header>
+    <section class="hero">
+    <h1>Curate Your Personal Library</h1>
+    <p>Discover, organize and manage your favorite books.</p>
+    </section>
+    <div class="divider"></div>
+    <section class="book-cards">
+        <% books.forEach(book => { %>
+            <div class="book-card">
+                <img src="<%= book.imageUrl %>" alt="<%= book.title %>">
+                <h2><%= book.title %></h2>
+                <p class="author"><%= book.author %></p>
+                <p class="category"><%= book.category %></p>
+                <a class="view-btn" href="/books/<%= book.id %>">View Details</a>
+            </div>
+        <% }) %>
+    </section>
+</body>
+</html>
